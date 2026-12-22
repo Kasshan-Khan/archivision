@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "archivision-api",
+      "runtimeExecutable": "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/backend", "--host", "127.0.0.1", "--port", "8000"],
+      "port": 8000
+    },
+    {
+      "name": "archivision-web",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/frontend", "next", "dev", "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/frontend", "-H", "127.0.0.1", "--port", "3001"],
+      "port": 3001
+    },
+    {
+      "name": "archivision-production",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--prefix", "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/frontend", "next", "start", "D:/Codes/HTML/WebDev New/Projects/3D Model/archivision/frontend", "-H", "127.0.0.1", "--port", "3000"],
+      "port": 3000
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# ArchiVision has no user accounts, so it is only reachable from this computer.
+# Put it behind a proxy with a login before exposing it to a network.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    volumes:
+      - projects:/srv/backend/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  projects:

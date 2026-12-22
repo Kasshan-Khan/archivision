@@ -1,0 +1,7 @@
+**/.venv
+**/__pycache__
+**/node_modules
+backend/data
+frontend
+docs
+.claude
