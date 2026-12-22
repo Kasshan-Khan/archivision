@@ -1,19 +1,25 @@
-# Render Blueprint: the ArchiVision backend. The web app in frontend/ goes to Vercel (see README).
+# Render Blueprint: the ArchiVision backend on the free plan. The web app in frontend/ goes to
+# Vercel (see README).
+#
+# The free plan has no disk: ALL PROJECTS ARE LOST when the service restarts, which also happens
+# after about 15 minutes without visitors. To keep them, use "plan: standard" and add:
+#     disk: { name: projects, mountPath: /srv/backend/data, sizeGB: 1 }
 services:
   - type: web
     name: archivision-api
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
-    # A paid plan: the free one has no disk, so every restart would delete all projects.
-    # Reading even a simple plan takes about 450 MB of memory, so "starter" (512 MB) is too small.
-    plan: standard
+    plan: free
     healthCheckPath: /api/health
-    disk:
-      name: projects
-      mountPath: /srv/backend/data
-      sizeGB: 1
     envVars:
       # Copy this value to Vercel. Without it, requests to the backend are refused.
       - key: ARCHIVISION_API_KEY
         generateValue: true
+      # Keep within the 512 MB of the free plan
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"

@@ -161,8 +161,11 @@ login before exposing it to a network.
 The web app runs on Vercel, the Python backend on Render. Render reads the code from a Git
 repository, so push this folder to a **private** GitHub repository first.
 
-1. **Render**: *New → Blueprint*, choose the repository. `render.yaml` sets up everything. It uses a
-   paid plan with a disk; the free plan loses all projects at every restart.
+1. **Render**: *New → Blueprint*, choose the repository. `render.yaml` sets up everything on the
+   free plan. **That plan deletes all projects whenever the service restarts**, also after about 15
+   minutes without visitors, so export what you want to keep. Waking up takes about a minute, and
+   large plans may need more than its 512 MB of memory. `render.yaml` says how to use a paid plan
+   with a disk instead.
    Copy the service address and, under *Environment*, the value of `ARCHIVISION_API_KEY`.
 2. **Vercel**: *Add New → Project*, choose the repository, set **Root Directory** to `frontend`, and add
    - `BACKEND_INTERNAL_URL`: the Render address, `https://….onrender.com`
